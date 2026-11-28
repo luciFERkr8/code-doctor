@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كود دكتور — اشرح خطأ الكود بالعربي</title>
+  <meta name="description" content="موقع بيساعد المبتدئين في البرمجة يفهموا رسائل الأخطاء ويصلحوها بالعربي، مع أمثلة كود صح وغلط وخطة تعلم.">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #06080d;
+    }
+    body {
+      min-height: 100vh;
+      padding: 20px 16px 32px;
+      font-family: 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', Roboto, Tahoma, Arial, sans-serif;
+    }
+    #app {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    @media (max-width: 720px) {
+      body { padding: 0; }
+      #app { border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <noscript>
+    <p style="color:#e9eefb;text-align:center">الموقع ده محتاج JavaScript تشتغل.</p>
+  </noscript>
+  <script type="module">
+    import { mountApp } from './app.js';
+    const params = new URLSearchParams(location.search);
+    mountApp(document.getElementById('app'), { demo: params.get('demo') || '' });
+  </script>
+</body>
+</html>
